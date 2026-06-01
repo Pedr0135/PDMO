@@ -1,61 +1,55 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { Alert, Pressable, StyleSheet, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
-  return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
-  );
-}
-
 export default function HomeScreen() {
+  const [nome, setNome] = useState('');
+  const [timeVencedor, setTimeVencedor] = useState('');
+
+  function enviarPalpite() {
+    Alert.alert('Palpite enviado', `Nome: ${nome}\nTime vencedor: ${timeVencedor}`);
+  }
+
   return (
     <ThemedView style={styles.container}>
       <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
+        <ThemedView type="backgroundElement" style={styles.formBox}>
+          <ThemedText type="subtitle" style={styles.title}>
+            Palpite da Copa
           </ThemedText>
+
+          <ThemedView style={styles.fieldGroup}>
+            <ThemedText type="smallBold">Nome</ThemedText>
+            <TextInput
+              value={nome}
+              onChangeText={setNome}
+              placeholder="Digite seu nome"
+              placeholderTextColor="#7a7f87"
+              style={styles.input}
+            />
+          </ThemedView>
+
+          <ThemedView style={styles.fieldGroup}>
+            <ThemedText type="smallBold">Quem você acha que vai ganhar a Copa</ThemedText>
+            <TextInput
+              value={timeVencedor}
+              onChangeText={setTimeVencedor}
+              placeholder="Digite o time vencedor"
+              placeholderTextColor="#7a7f87"
+              style={styles.input}
+            />
+          </ThemedView>
+
+          <Pressable style={styles.button} onPress={enviarPalpite}>
+            <ThemedText type="smallBold" style={styles.buttonText}>
+              Enviar
+            </ThemedText>
+          </Pressable>
         </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
       </SafeAreaView>
     </ThemedView>
   );
@@ -64,35 +58,52 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    justifyContent: 'center',
     flexDirection: 'row',
+    justifyContent: 'center',
   },
   safeArea: {
     flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
-    maxWidth: MaxContentWidth,
-  },
-  heroSection: {
     alignItems: 'center',
     justifyContent: 'center',
-    flex: 1,
+    maxWidth: MaxContentWidth,
     paddingHorizontal: Spacing.four,
+    paddingBottom: BottomTabInset + Spacing.three,
+  },
+  formBox: {
+    width: '100%',
+    maxWidth: 420,
+    minHeight: 420,
+    justifyContent: 'center',
     gap: Spacing.four,
+    borderRadius: Spacing.two,
+    padding: Spacing.five,
   },
   title: {
     textAlign: 'center',
   },
-  code: {
-    textTransform: 'uppercase',
+  fieldGroup: {
+    gap: Spacing.two,
+    backgroundColor: 'transparent',
   },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
+  input: {
+    minHeight: 48,
+    borderRadius: Spacing.two,
+    borderWidth: 1,
+    borderColor: '#c8ccd2',
+    backgroundColor: '#ffffff',
+    color: '#111827',
     paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
+    fontSize: 16,
+  },
+  button: {
+    minHeight: 48,
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderRadius: Spacing.two,
+    backgroundColor: '#1f6feb',
+    paddingHorizontal: Spacing.three,
+  },
+  buttonText: {
+    color: '#ffffff',
   },
 });
