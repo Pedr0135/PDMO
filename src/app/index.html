@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Copa DO Mundo 2026</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #f3f4f6;
+      font-family: sans-serif;
+    }
+
+    .box {
+      background-color: #ffffff;
+      border-radius: 12px;
+      padding: 32px;
+      width: 90%;
+      max-width: 420px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: #111827;
+      margin-bottom: 24px;
+    }
+
+    .field {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    input {
+      width: 100%;
+      height: 48px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 16px;
+      color: #111827;
+      background-color: #f9fafb;
+      outline: none;
+    }
+
+    input:focus {
+      border-color: #1f6feb;
+    }
+
+    .autocomplete-list {
+      border: 1px solid #d1d5db;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      background: #fff;
+      max-height: 180px;
+      overflow-y: auto;
+      position: absolute;
+      width: 100%;
+      z-index: 10;
+      display: none;
+    }
+
+    .autocomplete-list div {
+      padding: 10px 12px;
+      font-size: 15px;
+      color: #111827;
+      cursor: pointer;
+    }
+
+    .autocomplete-list div:hover {
+      background-color: #f0f4ff;
+    }
+
+    .autocomplete-wrapper {
+      position: relative;
+    }
+
+    .button-row {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 12px;
+    }
+
+    button {
+      background-color: #1f6feb;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      height: 44px;
+      padding: 0 24px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #1a5fd4;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Copa DO Mundo 2026</h1>
+
+    <div class="field">
+      <label for="nome">Seu nome</label>
+      <input type="text" id="nome" placeholder="Digite seu nome" />
+    </div>
+
+    <div class="field">
+      <label for="time">Qual time vai ganhar</label>
+      <div class="autocomplete-wrapper">
+        <input type="text" id="time" placeholder="Digite o time" autocomplete="off" oninput="filtrarTimes()" onblur="fecharLista()" />
+        <div class="autocomplete-list" id="lista-times"></div>
+      </div>
+    </div>
+
+    <div class="button-row">
+      <button onclick="enviar()">Enviar</button>
+    </div>
+  </div>
+
+  <script>
+    const timesRegistrados = [];
+
+    function filtrarTimes() {
+      const input = document.getElementById('time');
+      const lista = document.getElementById('lista-times');
+      const valor = input.value.trim().toLowerCase();
+
+      lista.innerHTML = '';
+
+      if (!valor) {
+        lista.style.display = 'none';
+        return;
+      }
+
+      const filtrados = timesRegistrados.filter(t => t.toLowerCase().includes(valor));
+
+      if (filtrados.length === 0) {
+        lista.style.display = 'none';
+        return;
+      }
+
+      filtrados.forEach(t => {
+        const item = document.createElement('div');
+        item.textContent = t;
+        item.onmousedown = () => {
+          input.value = t;
+          lista.style.display = 'none';
+        };
+        lista.appendChild(item);
+      });
+
+      lista.style.display = 'block';
+    }
+
+    function fecharLista() {
+      setTimeout(() => {
+        document.getElementById('lista-times').style.display = 'none';
+      }, 150);
+    }
+
+    function enviar() {
+      const nome = document.getElementById('nome').value.trim();
+      const time = document.getElementById('time').value.trim();
+
+      if (!nome || !time) {
+        alert('Preencha todos os campos!');
+        return;
+      }
+
+      if (!timesRegistrados.includes(time)) {
+        timesRegistrados.push(time);
+      }
+
+      alert(`Nome: ${nome}
+Time: ${time}`);
+
+      document.getElementById('nome').value = '';
+      document.getElementById('time').value = '';
+    }
+  </script>
+</body>
+</html>
